@@ -1,56 +1,42 @@
 {
   "ok": true,
   "source": "github-actions",
-  "updatedAt": "2026-12-13T01:45:21.699Z",
-  "today": "2026-12-13",
+  "updatedAt": "2026-12-14T05:48:09.475Z",
+  "today": "2026-12-14",
   "day": {
-    "date": "2026-12-13",
-    "dow": "日",
+    "date": "2026-12-14",
+    "dow": "月",
     "maids": [
       {
-        "maid": "あこ",
-        "start": "17:00",
+        "maid": "こぐま",
+        "start": "18:00",
+        "end": "22:00",
+        "note": "",
+        "off": false
+      },
+      {
+        "maid": "すぅ",
+        "start": "18:00",
+        "end": "22:00",
+        "note": "",
+        "off": false
+      },
+      {
+        "maid": "みみ",
+        "start": "18:00",
+        "end": "22:00",
+        "note": "",
+        "off": false
+      },
+      {
+        "maid": "ねむ",
+        "start": "18:30",
         "end": "21:00",
         "note": "",
         "off": false
       },
       {
-        "maid": "うさ",
-        "start": "17:00",
-        "end": "22:00",
-        "note": "",
-        "off": false
-      },
-      {
-        "maid": "こぐま",
-        "start": "17:00",
-        "end": "22:00",
-        "note": "",
-        "off": false
-      },
-      {
-        "maid": "じゅら",
-        "start": "17:00",
-        "end": "22:00",
-        "note": "",
-        "off": false
-      },
-      {
-        "maid": "りあ",
-        "start": "17:00",
-        "end": "22:00",
-        "note": "",
-        "off": false
-      },
-      {
-        "maid": "るん",
-        "start": "19:00",
-        "end": "21:30",
-        "note": "",
-        "off": false
-      },
-      {
-        "maid": "れい",
+        "maid": "める",
         "start": "19:00",
         "end": "22:00",
         "note": "",
