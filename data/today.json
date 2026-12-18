@@ -1,36 +1,36 @@
 {
   "ok": true,
   "source": "github-actions",
-  "updatedAt": "2026-12-17T18:59:10.656Z",
-  "today": "2026-12-18",
+  "updatedAt": "2026-12-18T19:08:14.852Z",
+  "today": "2026-12-19",
   "day": {
-    "date": "2026-12-18",
-    "dow": "金",
+    "date": "2026-12-19",
+    "dow": "土",
     "maids": [
       {
-        "maid": "すぅ",
-        "start": "18:00",
+        "maid": "こぐま",
+        "start": "17:00",
         "end": "22:00",
         "note": "",
         "off": false
       },
       {
-        "maid": "ねむ",
-        "start": "18:00",
-        "end": "21:00",
+        "maid": "みお",
+        "start": "17:00",
+        "end": "22:00",
         "note": "",
         "off": false
       },
       {
-        "maid": "みお",
-        "start": "18:00",
+        "maid": "みみ",
+        "start": "17:00",
         "end": "22:00",
         "note": "",
         "off": false
       },
       {
         "maid": "りあ",
-        "start": "19:00",
+        "start": "17:00",
         "end": "22:00",
         "note": "",
         "off": false
