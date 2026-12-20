@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "github-actions",
-  "updatedAt": "2026-12-19T17:30:29.255Z",
+  "updatedAt": "2026-12-20T08:32:07.194Z",
   "today": "2026-12-20",
   "day": {
     "date": "2026-12-20",
@@ -36,13 +36,6 @@
         "off": false
       },
       {
-        "maid": "みみ",
-        "start": "17:00",
-        "end": "22:00",
-        "note": "",
-        "off": false
-      },
-      {
         "maid": "りあ",
         "start": "17:00",
         "end": "22:00",
@@ -55,6 +48,13 @@
         "end": "22:00",
         "note": "",
         "off": false
+      },
+      {
+        "maid": "みみ",
+        "start": "",
+        "end": "",
+        "note": "おやすみ",
+        "off": true
       }
     ]
   }
