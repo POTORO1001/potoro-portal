@@ -1,11 +1,11 @@
 {
   "ok": true,
   "source": "github-actions",
-  "updatedAt": "2026-12-30T15:43:17.777Z",
-  "today": "2026-12-31",
+  "updatedAt": "2026-12-31T17:01:25.407Z",
+  "today": "2027-01-01",
   "day": {
-    "date": "2026-12-31",
-    "dow": "木",
+    "date": "2027-01-01",
+    "dow": "金",
     "maids": [
       {
         "maid": "お屋敷休館日",
