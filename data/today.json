@@ -1,18 +1,25 @@
 {
   "ok": true,
   "source": "github-actions",
-  "updatedAt": "2027-01-01T18:52:10.159Z",
-  "today": "2027-01-02",
+  "updatedAt": "2027-01-02T19:28:24.290Z",
+  "today": "2027-01-03",
   "day": {
-    "date": "2027-01-02",
-    "dow": "土",
+    "date": "2027-01-03",
+    "dow": "日",
     "maids": [
       {
-        "maid": "お屋敷休館日",
-        "start": "",
-        "end": "",
-        "note": "お屋敷休館日",
-        "off": true
+        "maid": "みお",
+        "start": "15:00",
+        "end": "21:00",
+        "note": "",
+        "off": false
+      },
+      {
+        "maid": "りあ",
+        "start": "15:00",
+        "end": "21:00",
+        "note": "",
+        "off": false
       }
     ]
   }
