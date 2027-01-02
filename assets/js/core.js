@@ -95,13 +95,22 @@
     const di = idx(['date','掲載日','更新日','published','publish_date','day']);
     const li = idx(['label','ラベル','タグ','category','type']);
     const ti = idx(['text','本文','お知らせ','内容','body','message','detail','詳細','content']);
+    const ni = idx(['noticeid','notice_id','告知id']);
+    const hi = idx(['title','見出し','タイトル']);
+    const si = idx(['summary','概要','要約']);
+    const ii = idx(['image','画像','イラスト']);
+    const field = (row, index)=> index>-1 ? String(row[index]||'').trim() : '';
     return rows.slice(1)
       .map(r => ({
-        date: di>-1 ? String(r[di]||'').trim() : '',
-        label: li>-1 ? String(r[li]||'').trim() : '',
-        text: ti>-1 ? String(r[ti]||'').trim() : ''
+        date: field(r, di),
+        label: field(r, li),
+        text: field(r, ti),
+        noticeId: field(r, ni),
+        title: field(r, hi),
+        summary: field(r, si),
+        image: field(r, ii)
       }))
-      .filter(o => o.date || o.text);
+      .filter(o => o.date || o.text || o.title);
   }
 
   function csvToEventObjects(csv){
