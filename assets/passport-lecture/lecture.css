@@ -1,0 +1,89 @@
+.passport-renewal{color-scheme:light;--ink:#392925;--muted:#64504b;--rose:#78344d;--gold:#875d2b;--rule:#d9bd92;--paper:#fffaf0;--white:#fffefa;font-family:system-ui,"Meiryo",sans-serif;background:var(--paper);color:var(--ink)}
+.passport-renewal img{max-width:100%;display:block}
+.passport-renewal [hidden]{display:none!important}
+.passport-renewal h1,.passport-renewal h2,.passport-renewal h3,.passport-renewal .brand{font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif;line-height:1.25}
+.passport-renewal h1,.passport-renewal h2,.passport-renewal h3,.passport-renewal h4,.passport-renewal p{margin:0}
+.passport-renewal a{color:var(--rose)}
+.passport-renewal button,.passport-renewal select,.passport-renewal input{font:inherit}
+.passport-renewal button,.passport-renewal select{min-height:44px;border:1px solid var(--rule);border-radius:5px;padding:8px 12px;background:var(--white);color:var(--ink);cursor:pointer}
+.passport-renewal button:disabled{cursor:default;color:var(--muted);background:#f2ede5}
+.passport-renewal :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.passport-renewal .brand{font-size:23px;text-decoration:none;color:var(--ink)}
+.passport-renewal .hero{position:relative;isolation:isolate;min-height:235px;display:grid;place-items:end center;text-align:center;background:#533e38;color:#fffaf0}
+.passport-renewal .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 49%;z-index:-2}
+.passport-renewal .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,#281714e8);z-index:-1}
+.passport-renewal .hero-copy{padding:25px 14px;min-width:0}
+.passport-renewal .hero h1{font-size:39px}
+.passport-renewal .kicker{font-size:12px;font-weight:700;color:var(--gold)}
+.passport-renewal .hero .kicker{color:#ffe1a5;margin-bottom:7px}
+.passport-renewal .wrap{width:min(980px,calc(100% - 28px));margin:24px auto 54px}
+.passport-renewal .chapters{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.passport-renewal .chapters button{text-align:left}
+.passport-renewal .chapters button[aria-pressed=true],.passport-renewal .primary{background:var(--rose);color:#fff;border-color:var(--rose)}
+.passport-renewal .heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:18px}
+.passport-renewal .heading h2{font-size:27px}
+.passport-renewal .heading label{font-size:13px;color:var(--muted);display:grid;max-width:100%}
+.passport-renewal .heading select{max-width:100%;width:100%}
+.passport-renewal .progress{display:flex;align-items:center;gap:12px;padding:13px 0;font-size:13px}
+.passport-renewal progress{flex:1;min-width:0;accent-color:var(--rose)}
+.passport-renewal .studio{display:grid;grid-template-columns:1.16fr 1fr;gap:12px;align-items:stretch}
+.passport-renewal .portraits{min-height:310px;display:flex;align-items:end;background:#e8e2ce url('../../img/passport-cafe.webp') center/cover;border:1px solid var(--rule);overflow:hidden;border-radius:6px}
+.passport-renewal .portraits span{flex:1;min-width:0;height:100%;min-height:240px;background:url('../../img/passport-maids.webp') left bottom / 200% auto no-repeat;transition:opacity .2s}
+.passport-renewal .portraits span+span{background-position:right bottom}
+.passport-renewal .portraits[data-speaker=junior] span:first-child,.passport-renewal .portraits[data-speaker=senior] span:last-child{opacity:.64}
+.passport-renewal .visual,.passport-renewal .dialogue{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:16px;min-width:0}
+.passport-renewal .visual{display:grid;align-content:center;gap:7px;background:#f8f3eb}
+.passport-renewal .mock-tag{font-size:12px;color:var(--muted)}
+.passport-renewal .qr-placeholder{display:grid;place-items:center;min-height:96px;border:1px dashed var(--rule);background:var(--white);font-weight:700}
+.passport-renewal .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.passport-renewal .stamps span{border:1px solid var(--rule);text-align:center;border-radius:4px;font-size:13px}
+.passport-renewal .stamps .earned{background:#f0d8df;color:#54233a}
+.passport-renewal .stamps .milestone{border-color:var(--gold);font-weight:bold}
+.passport-renewal .tiers{margin:0;font-size:14px}
+.passport-renewal .tiers div{display:grid;grid-template-columns:42px 1fr;gap:6px}
+.passport-renewal .tiers dt{font-weight:bold;color:var(--rose)}
+.passport-renewal .tiers dd{margin:0}
+.passport-renewal .price{color:var(--rose);font-size:22px;line-height:1.35}
+.passport-renewal .price small{display:inline-block;font-size:12px;color:var(--ink)}
+.passport-renewal .avatar{height:136px;width:auto;justify-self:center;object-fit:contain}
+.passport-renewal .items{display:flex;flex-wrap:wrap;gap:5px}
+.passport-renewal .items span,.passport-renewal .example-label{background:#f4e3e8;padding:4px 8px;border-radius:4px;font-size:13px;color:#5d2940}
+.passport-renewal .sample-cheki{max-width:150px;background:var(--white);padding:6px;text-align:center;font-size:13px}
+.passport-renewal .sample-cheki img{width:100%;height:90px;object-fit:cover}
+.passport-renewal .dialogue{margin-top:12px;min-height:152px}
+.passport-renewal .dialogue h3{margin:4px 0 8px;font-size:22px}
+.passport-renewal .controls,.passport-renewal .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.passport-renewal .controls{justify-content:space-between}
+.passport-renewal #lessonAudio{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.passport-renewal #lessonAudio label{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.passport-renewal .choices{display:grid;gap:8px;margin:14px 0}
+.passport-renewal .choices button{text-align:left}
+.passport-renewal .choices button.correct{background:#edf3e8;border-color:#628454;color:#294227}
+.passport-renewal #feedback:not(:empty){padding:10px 0}
+.passport-renewal .certificate{margin:17px 0;padding:clamp(18px,5%,45px);text-align:center;background:#fffbef;border:4px double var(--gold);outline:1px solid var(--rule);outline-offset:-10px;display:grid;gap:10px}
+.passport-renewal .certificate h3{font-size:32px}
+.passport-renewal .certificate .score{font-size:38px;color:var(--rose);font-family:Georgia,serif}
+.passport-renewal .ornament{color:var(--gold);font-size:29px}
+.passport-renewal details{margin-top:25px;border-block:1px solid var(--rule);padding:10px 0}
+.passport-renewal summary{cursor:pointer;padding:8px;font-weight:700}
+.passport-renewal #guide-content{padding:12px;display:grid;gap:20px}
+.passport-renewal #guide-content h3{margin-bottom:10px;color:var(--rose)}
+.passport-renewal #guide-content article{padding:12px 0;border-top:1px solid var(--rule)}
+.passport-renewal #guide-content article p{margin-top:5px}
+@media(max-width:600px){
+  .passport-renewal .hero{min-height:165px}
+  .passport-renewal .hero h1{font-size:25px}
+  .passport-renewal .chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passport-renewal .chapters button{font-size:13px}
+  .passport-renewal .heading{align-items:start;flex-direction:column}
+  .passport-renewal .heading h2{font-size:24px}
+  .passport-renewal .studio{grid-template-columns:1fr}
+  .passport-renewal .portraits{min-height:156px}
+  .passport-renewal .portraits span{min-height:156px;background-size:200% auto;background-position:left 25%}
+  .passport-renewal .portraits span+span{background-position:right 25%}
+  .passport-renewal .visual,.passport-renewal .dialogue{padding:12px}
+  .passport-renewal .certificate h3{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.passport-renewal [id]{scroll-margin-top:90px}

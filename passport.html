@@ -22,9 +22,9 @@
   {"@context":"https://schema.org","@type":"WebPage","name":"ポトロパスポート講義","url":"https://potoro1001.github.io/potoro-portal/passport.html","inLanguage":"ja","description":"ポトロパスポートの会員証・特典・入店順抽選のご利用案内"}
   </script>
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/passport.css?v=20260912-4">
   <link rel="stylesheet" href="assets/css/design-system.css?v=20261024-3">
   <link rel="stylesheet" href="assets/css/manor-final-pages.css?v=20261024">
+  <link rel="stylesheet" href="assets/passport-lecture/lecture.css">
 </head>
 <body class="theme-v2 page-passport">
   <a href="#main" class="skip-link">本文へスキップ</a>
@@ -100,136 +100,106 @@
   </div>
 </header>
 <!-- shared-layout:header:end -->
-  <main id="main" class="passport-main">
-    <section class="manor-page-hero passport-hero" aria-labelledby="passportHeroTitle">
-      <picture class="manor-page-hero__media" aria-hidden="true">
-        <img src="img/passport-invitation-classical.webp" alt="" width="1774" height="887" decoding="async" fetchpriority="high">
-      </picture>
-      <div class="manor-page-hero__inner">
-        <div class="manor-page-hero__copy">
-          <span class="manor-page-hero__seal" aria-hidden="true">P</span>
-          <p class="manor-page-hero__eyebrow">A SPECIAL INVITATION TO THE MANOR</p>
-          <h1 id="passportHeroTitle">ポトロパスポート</h1>
-          <p class="manor-page-hero__lead">お屋敷をもっと楽しむための、ご主人様・お嬢様専用デジタル会員証。その使い方をメイドさんと一緒に学びましょう。</p>
+  <main id="main" class="passport-renewal">
+  <section class="hero">
+    <img src="img/passport-invitation-classical.webp" width="1774" height="887" alt="" decoding="async" fetchpriority="high">
+    <div class="hero-copy"><p class="kicker">THE PASSPORT LESSON</p><h1>ポトロパスポート講義</h1></div>
+  </section>
+  <div class="wrap">
+    <section id="lesson" hidden aria-labelledby="chapter-title">
+      <nav class="chapters" id="chapters" aria-label="講義を選ぶ"></nav>
+      <div class="heading">
+        <div><p class="kicker" id="chapter-number"></p><h2 id="chapter-title" tabindex="-1"></h2></div>
+        <label id="jump-label" for="jump">場面を選ぶ<select id="jump"></select></label>
+      </div>
+      <div class="progress"><progress id="progress" max="28" value="1" aria-label="本編の進捗"></progress><span id="count"></span></div>
+      <div id="story">
+        <div class="studio">
+          <div class="portraits" id="portraits" aria-hidden="true"><span></span><span></span></div>
+          <aside id="visual" class="visual" aria-label="教材用の画面例"></aside>
+        </div>
+        <div class="dialogue" id="dialogue" tabindex="-1" aria-live="polite">
+          <p class="kicker" id="speaker"></p><h3 id="scene-title"></h3><p id="line"></p>
+        </div>
+        <div class="controls">
+          <button type="button" id="prev">前へ</button>
+          <button type="button" id="auto" aria-pressed="false">自動送り</button>
+          <button type="button" id="next" class="primary">次へ</button>
+        </div>
+      </div>
+      <section id="test" hidden>
+        <div class="dialogue">
+          <h3 id="question" tabindex="-1"></h3>
+          <div id="choices" class="choices"></div>
+          <p id="feedback" role="status"></p>
+          <button type="button" class="primary" id="advance-test" hidden>次の問題へ</button>
+        </div>
+      </section>
+      <section id="completion" hidden aria-labelledby="certificate-title">
+        <div class="certificate" id="certificate">
+          <p class="brand">PO.TORO</p><div class="ornament" aria-hidden="true">♛</div>
+          <h3 id="certificate-title" tabindex="-1">ポトロパスポート<br>講義修了証</h3>
+          <p class="kicker" lang="en">Certificate of Completion</p>
+          <p>あなたはポトロパスポート講義を修了し、理解度テストの全10問に正解されました。</p>
+          <p class="score">10 / 10</p>
+          <p>これからもポトロパスポートとともに、素敵なお屋敷でのひとときをお楽しみください。</p>
+          <p>修了日：<time id="completed-date"></time></p><p class="brand">PO.TORO</p>
+        </div>
+        <button type="button" class="primary" id="save">修了証をPNGで保存</button><p id="save-status" role="status"></p>
+      </section>
+      <div class="tools">
+        <button type="button" id="restart">最初から</button>
+        <a href="#passportGuide">ご利用案内</a>
+        <div id="lessonAudio" hidden>
+          <label><input type="checkbox" id="bgmToggle"> BGMを再生</label>
+          <label>音量 <input type="range" id="bgmVolume" min="0" max="100" value="35"> <output id="bgmVolumeValue">35%</output></label>
+          <p id="bgmStatus" role="status"></p>
         </div>
       </div>
     </section>
-    <section class="passport-lesson" id="passportLesson" aria-label="ポトロパスポート講義" hidden>
-      <script>document.currentScript.parentElement.hidden = false</script>
-      <div class="lesson-heading"><h2>ポトロパスポート講義</h2><a href="#passportGuide">ご利用案内</a></div>
-      <div class="lesson-status"><span id="lessonChapter"></span><span id="lessonCount"></span></div>
-      <progress id="lessonProgress" max="20" value="1" aria-label="講義の進捗"></progress>
-      <div class="lesson-scene" id="lessonScene" data-speaker="student">
-        <div class="lesson-stage" aria-label="オリジナルの講義キャラクター">
-          <div class="lesson-character character-teacher" id="characterTeacher">
-            <span class="character-label">先輩メイド</span>
-            <div class="character-sprite"><img src="img/passport-maids.webp" alt="長い髪とピンクのリボンの先輩メイド" width="1536" height="1024" fetchpriority="high" decoding="async"></div>
-          </div>
-          <div class="lesson-character character-student" id="characterStudent">
-            <span class="character-label">後輩メイド</span>
-            <div class="character-sprite"><img src="img/passport-maids.webp" alt="ボブヘアとミントのリボンの後輩メイド" width="1536" height="1024" loading="eager" decoding="async"></div>
-          </div>
-        </div>
-        <div class="lesson-dialogue" id="lessonDialogue" tabindex="-1" aria-label="講義の会話">
-          <p class="lesson-speaker" id="lessonSpeaker">後輩メイド</p>
-          <p id="lessonLine" aria-live="polite" aria-atomic="true"></p>
-          <fieldset id="lessonQuiz" hidden><legend id="lessonQuestion"></legend><div id="lessonChoices"></div></fieldset>
-          <p id="lessonFeedback" role="status"></p>
-          <div id="lessonComplete" hidden><p><strong>講義修了！</strong>お屋敷でパスポートを楽しんでくださいね。</p><p>作成をご希望の方は、公式XのDMかメイドさんへお声がけください。</p><a href="https://x.com/po_toro" target="_blank" rel="noopener noreferrer">公式Xを開く</a></div>
-        </div>
-      </div>
-      <nav class="lesson-controls" aria-label="講義の操作">
-        <button type="button" id="lessonPrev">前へ</button><button type="button" id="lessonAuto" aria-pressed="false">自動再生</button><button type="button" id="lessonNext">次へ</button>
-      </nav>
-      <div class="lesson-tools"><label for="lessonJump">章を選ぶ</label><select id="lessonJump"></select><button type="button" id="lessonRestart">最初から</button></div>
-      <div class="lesson-audio" id="lessonAudio" hidden>
-        <label class="bgm-toggle"><input type="checkbox" id="bgmToggle"> BGMオン</label>
-        <label for="bgmVolume">音量</label>
-        <input type="range" id="bgmVolume" min="0" max="100" value="25" step="1" aria-label="BGMの音量">
-        <output id="bgmVolumeValue" for="bgmVolume">25%</output>
-        <span id="bgmStatus" role="status"></span>
-      </div>
-    </section>
-    <details class="passport-guide" id="passportGuide" open>
-      <script>document.currentScript.parentElement.removeAttribute('open')</script>
+    <details open id="passportGuide">
       <summary>ご利用案内をまとめて読む</summary>
-    <div class="container passport-content">
-      <div class="passport-intro">
-        <p class="passport-kicker">ご利用案内</p>
-        <h2>ポトロパスポート ご利用案内</h2>
-        <p>ポトロパスポートは、ご主人様・お嬢様ご本人専用のデジタル会員証です。スマートフォンから、ポトロでの各種サービスや特典をご確認いただけます。</p>
-        <p><strong>無料でご利用いただけます。メールアドレス・電話番号は使用しません。</strong></p>
+      <div id="guide-content">
+        <section data-title="ポトロパスポートへようこそ"><h3>第1講｜ポトロパスポートへようこそ</h3>
+<article id="features"><h4>ポトロパスポートとは？</h4><p class="junior">後輩：先輩、ポトロパスポートって何ですか？</p><p class="senior">先輩：ご主人様・お嬢様専用のデジタル会員証よ。ポトロでの思い出や特典を、スマートフォンで楽しめるの。</p></article>
+<article id="account"><h4>無料で会員登録</h4><p class="junior">後輩：誰でも作れるんですか？お金はかかりますか？</p><p class="senior">先輩：無料で作れるわ。公式XのDMか、お屋敷のメイドさんに声をかけてね。メールアドレスや電話番号も必要ないのよ。</p></article>
+<article><h4>専用URL</h4><p class="junior">後輩：発行してもらったURLは、どうすればいいですか？</p><p class="senior">先輩：ブックマークやスマートフォンのホーム画面に追加しておくと便利よ。ご本人様専用だから、他の人には教えないようにしてね。</p></article>
+<article><h4>会員証QRコード</h4><p class="junior">後輩：会員証についているQRコードは何に使うんですか？</p><p class="senior">先輩：ご帰宅ポイントの登録やデジタルチェキの撮影など、ご本人様を確認するときに使うの。メイドさんに提示してね。</p></article></section>
+<section data-title="ご帰宅ポイントを貯めよう"><h3>第2講｜ご帰宅ポイントを貯めよう</h3>
+<article><h4>ご帰宅ポイントとは？</h4><p class="junior">後輩：先輩、ご帰宅ポイントって何ですか？</p><p class="senior">先輩：お屋敷にご帰宅するたびに貯められるポイントよ。毎月貯めたポイントに応じて、素敵なごほうびがもらえるの。</p></article>
+<article><h4>ポイントの登録方法</h4><p class="junior">後輩：どうすればポイントが貯まるんですか？</p><p class="senior">先輩：その日の初回のお会計時に、ポトロパスポートの会員証をメイドさんに提示してね。メイドさんがポイントを登録するわ。</p></article>
+<article><h4>1営業日につき1ポイント</h4><p class="junior">後輩：同じ日に何度もご帰宅したら、たくさん貯まりますか？</p><p class="senior">先輩：ご帰宅ポイントは1営業日につき1ポイントよ。同じ日に何度ご帰宅しても、ポイントは1ポイントなの。</p></article>
+<article><h4>ポイントの確認</h4><p class="junior">後輩：今月何ポイント貯まったか、分かりますか？</p><p class="senior">先輩：もちろん！パスポートを開けば、今月のポイントや、次の特典まであと何ポイント必要か確認できるわ。</p></article></section>
+<section data-title="ご帰宅ポイントのごほうび"><h3>第3講｜ご帰宅ポイントのごほうび</h3>
+<article><h4>3つのごほうび</h4><p class="junior">後輩：ポイントを貯めると、何がもらえるんですか？</p><p class="senior">先輩：毎月5ポイント、10ポイント、15ポイントに達するたびに、それぞれ違った特典が用意されているのよ。</p></article>
+<article><h4>5ポイントの特典</h4><p class="junior">後輩：まずは5ポイントですね！</p><p class="senior">先輩：5ポイント達成で、アバターの着せ替えアイテムを1個選べるわ。その月に選ばなくても、翌月以降に好きなアイテムを選んで受け取れるのよ。</p></article>
+<article><h4>10ポイントの特典</h4><p class="junior">後輩：10ポイント貯まったらどうなりますか？</p><p class="senior">先輩：デジタルチェキ券が1枚、自動で付与されるわ。パスポートのチェキ券一覧を確認してね。</p></article>
+<article><h4>15ポイントの特典</h4><p class="junior">後輩：15ポイントまで貯めると、どんな特典があるんですか？</p><p class="senior">先輩：翌月の最初の30分が、毎回1,500円から1,000円になるの。2027年2月1日の料金改定後も、これまでと同じ30分1,000円で楽しめるわ。延長料金は30分1,000円よ。</p></article>
+<article><h4>月が変わったら？</h4><p class="junior">後輩：今月のポイントは、翌月に持ち越せるんですか？</p><p class="senior">先輩：ご帰宅ポイントは毎月新しく貯めていく仕組みよ。前月のポイントは繰り越されないけれど、獲得した特典はそれぞれの利用条件に従って使えるわ。</p></article></section>
+<section data-title="自分だけのアバターを作ろう"><h3>第4講｜自分だけのアバターを作ろう</h3>
+<article><h4>アバターとは？</h4><p class="junior">後輩：パスポートにかわいいキャラクターがいますね！</p><p class="senior">先輩：それがアバターよ。衣装やアクセサリーを組み合わせて、自分だけのアバターを作ることができるの。</p></article>
+<article><h4>アイテムを選ぼう</h4><p class="junior">後輩：着せ替えアイテムはどうやって増やすんですか？</p><p class="senior">先輩：毎月ご帰宅ポイントを5ポイント貯めると、表示された候補の中から好きなアイテムを1個選べるわ。</p></article>
+<article><h4>試着してみよう</h4><p class="junior">後輩：どのアイテムにするか迷っちゃいますね。</p><p class="senior">先輩：そんなときは試着してみてね。実際に着用した姿を確認してから、お気に入りのアイテムを選べるのよ。</p></article>
+<article><h4>自分だけのコーディネート</h4><p class="junior">後輩：獲得したアイテムは、何度でも使えますか？</p><p class="senior">先輩：もちろん！獲得したアイテムはコレクションに残るわ。好きな組み合わせに着せ替えて、保存して楽しんでね。</p></article></section>
+<section data-title="思い出を残そう"><h3>第5講｜思い出を残そう</h3>
+<article><h4>デジタルチェキ</h4><p class="junior">後輩：デジタルチェキって何ですか？</p><p class="senior">先輩：メイドさんとの思い出を、ポトロパスポートに残せる会員様限定のチェキよ。メイドさんのソロショットを撮影できるの。</p></article>
+<article><h4>撮影方法</h4><p class="junior">後輩：どうすれば撮影できるんですか？</p><p class="senior">先輩：メイドさんにデジタルチェキを注文して、会員証を提示してね。お屋敷の専用スマートフォンで撮影するわ。</p></article>
+<article id="album"><h4>デジタルチェキ帳</h4><p class="junior">後輩：撮影したチェキはどこで見られますか？</p><p class="senior">先輩：パスポート内のデジタルチェキ帳よ。いつでもお気に入りのチェキを見返して、思い出を楽しめるわ。</p></article>
+<article id="tickets"><h4>デジタルチェキ券</h4><p class="junior">後輩：デジタルチェキ券はどうやって使うんですか？</p><p class="senior">先輩：撮影するときにメイドさんへ伝えてね。デジタルチェキ券1枚で、デジタルチェキを1枚撮影できるわ。</p></article>
+<article><h4>チェキ券の有効期限</h4><p class="junior">後輩：チェキ券はいつまで使えますか？</p><p class="senior">先輩：付与日から30日間よ。詳しい有効期限はパスポート内で確認できるから、使い忘れないようにしてね。</p></article>
+<article id="birthday"><h4>お誕生月特典</h4><p class="junior">後輩：お誕生日にも特典があるんですか？</p><p class="senior">先輩：お誕生月にはデジタルチェキ券を1枚プレゼントするわ。誕生日は月日だけを登録してね。ただし、お誕生月に新しくご入会された場合は、その年の特典は対象外よ。すでに会員の方がお誕生月に初めて誕生日を登録した場合は、その年も対象になるわ。</p></article></section>
+<section data-title="もっと便利に使おう"><h3>第6講｜もっと便利に使おう</h3>
+<article id="lottery"><h4>入店順抽選</h4><p class="junior">後輩：パスポートで入店順抽選にも参加できるんですよね？</p><p class="senior">先輩：そうよ。抽選を実施する日はパスポートに案内が表示されるわ。受付時間や締切は、その日の案内を確認してね。</p></article>
+<article><h4>抽選への参加方法</h4><p class="junior">後輩：店頭のQRコードを読み取ればいいんですか？</p><p class="senior">先輩：パスポート内の「入店順抽選」から読み取ってね。スマートフォンの標準カメラで読み取るだけでは参加できないのよ。</p></article>
+<article><h4>抽選結果の確認</h4><p class="junior">後輩：抽選結果はどうやって確認しますか？</p><p class="senior">先輩：締切後にパスポートで確認できるわ。ご案内対象になった方はOPEN時間までにお屋敷へ来てね。</p></article>
+<article id="goods"><h4>グッズの受け取り</h4><p class="junior">後輩：まだ受け取っていないグッズも確認できますか？</p><p class="senior">先輩：パスポート内で確認できるわ。お受け取りが済んだグッズは一覧から表示されなくなるの。</p></article>
+<article id="help"><h4>困ったとき</h4><p class="junior">後輩：パスポートのURLが分からなくなったらどうすればいいですか？</p><p class="senior">先輩：お屋敷のメイドさんに気軽に相談してね。表示内容や登録内容について困ったときも、メイドさんや公式XのDMへ相談してね。</p></article></section>
+        <p><a href="https://x.com/po_toro">PO.TORO公式X</a></p>
+        <p><a href="games.html">ゲーム／講義へ戻る</a></p>
       </div>
-      <nav class="passport-index" aria-label="講義の目次">
-        <a href="#account">はじめ方</a><a href="#features">できること</a><a href="#birthday">お誕生日特典</a><a href="#tickets">チェキ券</a><a href="#album">チェキ帳</a><a href="#lottery">入店順抽選</a><a href="#goods">グッズ受取</a><a href="#help">ご利用時のお願い</a>
-      </nav>
-      <section id="account" class="passport-section">
-        <h2>01 アカウントを作る</h2>
-        <p>アカウント作成をご希望の方は、公式XのDMまたはお屋敷でメイドさんへお声がけください。</p>
-        <p>発行されたマイページURLが、ご本人様専用の入口になります。スマートフォンのブックマークやホーム画面に追加しておくと、次回以降スムーズにご利用いただけます。</p>
-        <p class="passport-note"><strong>URLはご本人様専用です。</strong>他の方への共有、SNSなどへの掲載はお控えください。</p>
-        <a class="btn btn-ghost" href="https://x.com/po_toro" target="_blank" rel="noopener noreferrer">公式Xを開く</a>
-      </section>
-      <section id="features" class="passport-section">
-        <h2>02 できること</h2>
-        <ul>
-          <li>デジタル会員証・本人確認用QRコードの表示</li>
-          <li>デジタルチェキ券の残数・有効期限の確認</li>
-          <li>デジタルチェキ帳の閲覧</li>
-          <li>未受取グッズの確認</li>
-          <li>入店順抽選への参加・結果確認</li>
-          <li>バースデー特典の確認</li>
-          <li>アイコン、テーマカラー、会員証フレーム、称号のカスタマイズ</li>
-        </ul>
-      </section>
-      <section id="birthday" class="passport-section">
-        <h2>03 お誕生日登録と特典</h2>
-        <p>お誕生日は任意で登録できます。年は不要で、月日だけを登録します。</p>
-        <p class="passport-note"><strong>登録後は変更できません。</strong>内容をご確認のうえ登録してください。</p>
-        <p>お誕生月には、バースデー特典としてデジタルチェキ券をお受け取りいただけます。</p>
-        <p><strong>登録月とお誕生月が同じ場合は、その年の特典対象外です。</strong></p>
-      </section>
-      <section id="tickets" class="passport-section">
-        <h2>04 デジタルチェキ券</h2>
-        <p>ポトロパスポート内で管理するチェキ券です。<strong>付与日から1か月間</strong>ご利用いただけます。</p>
-        <p>デジタルチェキ撮影時に会員証QRコードを読み取り、支払い方法として「デジタルチェキ券」を選ぶと1枚使用されます。現金でのお支払いにも対応しています。</p>
-      </section>
-      <section id="album" class="passport-section">
-        <h2>05 デジタルチェキ帳</h2>
-        <p>撮影したデジタルチェキは、ご自身のポトロパスポート内のデジタルチェキ帳に保存されます。</p>
-        <p>ダウンロード・共有機能は設けず、ポトロパスポート内で楽しんでいただく仕様です。</p>
-      </section>
-      <section id="lottery" class="passport-section">
-        <h2>06 入店順抽選</h2>
-        <p>入店順抽選を実施する日は、ポトロパスポートに案内が表示されます。</p>
-        <dl class="passport-timing"><div><dt>受付開始</dt><dd>原則 OPENの90分前</dd></div><div><dt>受付締切</dt><dd>原則 OPENの30分前</dd></div><div><dt>結果確認</dt><dd>締切後、パスポート上で確認</dd></div></dl>
-        <ol>
-          <li>ご自身のポトロパスポートを開きます。</li>
-          <li>「入店順抽選」から、店頭掲示のQRコードを読み取ります。</li>
-          <li>締切後、ポトロパスポート上で入店順をご確認ください。</li>
-        </ol>
-        <p class="passport-note"><strong>標準カメラアプリでQRコードを読むだけでは参加できません。</strong>ポトロパスポート内の「入店順抽選」から読み取ってください。</p>
-        <p>入店順のご案内対象となった方は、<strong>OPEN時間までにお屋敷へお越しください。</strong>OPEN時点でご不在の場合は、その時点でお待ちの方から順番にご案内します。</p>
-        <p>ご案内対象外の場合も、通常どおりお並びいただけます。</p>
-      </section>
-      <section id="goods" class="passport-section">
-        <h2>07 グッズ受取</h2>
-        <p>未受取のグッズは、ポトロパスポート内でご確認いただけます。お受け取り後は一覧から非表示になります。</p>
-      </section>
-      <section id="help" class="passport-section">
-        <h2>08 ご利用時のお願い</h2>
-        <p>ポトロパスポートのURLは、ご本人様専用です。他の方への共有、SNSなどへの掲載はお控えください。</p>
-        <p>URLが分からなくなった場合は、メイドさんまでお気軽にお声がけください。</p>
-        <p>不具合、表示内容の誤り、登録内容に関するご相談も、メイドさんまたは公式XのDMへご連絡ください。</p>
-      </section>
-      <section class="passport-section">
-        <h2>今後の予定</h2>
-        <p>今後は、ポトロチケット、延長ポイントなどの機能追加を予定しています。導入時には、利用方法・有効期限・利用条件をあらためてご案内します。</p>
-      </section>
-      <div class="passport-end"><a class="btn btn-ghost" href="games.html">ゲーム／講義へ戻る</a><a class="btn btn-ghost" href="index.html">ポータルTOPへ</a></div>
-    </div>
     </details>
-  </main>
+  </div>
+</main>
   <!-- shared-layout:footer:start -->
 <footer class="site-footer">
   <div class="container foot">
@@ -272,7 +242,202 @@
 <!-- shared-layout:footer:end -->
   <script src="assets/js/core.js?v=20261024-2"></script>
   <script src="assets/js/page-init.js?v=20260606"></script>
-  <script src="assets/js/passport-lesson.js?v=20260912-3"></script>
+<script type="application/json" id="quiz-data">
+[
+  {
+    "question": "ポトロパスポートの専用URLは、どのように取り扱いますか？",
+    "choices": [
+      {
+        "id": "q1-a",
+        "text": "SNSに掲載する"
+      },
+      {
+        "id": "q1-b",
+        "text": "自分専用として大切に管理する"
+      },
+      {
+        "id": "q1-c",
+        "text": "友人と共有する"
+      }
+    ],
+    "answer": "q1-b",
+    "explanation": "専用URLは本人だけが使う入口です。SNSへの掲載や他の方への共有は控えましょう。"
+  },
+  {
+    "question": "ご帰宅ポイントは、いつ登録してもらいますか？",
+    "choices": [
+      {
+        "id": "q2-a",
+        "text": "ご帰宅した瞬間"
+      },
+      {
+        "id": "q2-b",
+        "text": "お屋敷の外にいるとき"
+      },
+      {
+        "id": "q2-c",
+        "text": "その日の初回のお会計時"
+      }
+    ],
+    "answer": "q2-c",
+    "explanation": "その日の初回のお会計時に会員証を提示し、メイドさんに登録してもらいます。"
+  },
+  {
+    "question": "同じ営業日に3回ご帰宅した場合、何ポイント貯まりますか？",
+    "choices": [
+      {
+        "id": "q3-a",
+        "text": "1ポイント"
+      },
+      {
+        "id": "q3-b",
+        "text": "2ポイント"
+      },
+      {
+        "id": "q3-c",
+        "text": "3ポイント"
+      }
+    ],
+    "answer": "q3-a",
+    "explanation": "同じ営業日に何回ご帰宅しても、加算されるのは1ポイントです。"
+  },
+  {
+    "question": "月間5ポイントを達成すると、何がもらえますか？",
+    "choices": [
+      {
+        "id": "q4-a",
+        "text": "デジタルチェキ券"
+      },
+      {
+        "id": "q4-b",
+        "text": "アバター着せ替えアイテム1個"
+      },
+      {
+        "id": "q4-c",
+        "text": "翌月の料金優待"
+      }
+    ],
+    "answer": "q4-b",
+    "explanation": "候補の中から、着せ替えアイテムを1個選べます。"
+  },
+  {
+    "question": "月間10ポイントを達成すると、何がもらえますか？",
+    "choices": [
+      {
+        "id": "q5-a",
+        "text": "アバター着せ替えアイテム2個"
+      },
+      {
+        "id": "q5-b",
+        "text": "紙チェキ券1枚"
+      },
+      {
+        "id": "q5-c",
+        "text": "デジタルチェキ券1枚"
+      }
+    ],
+    "answer": "q5-c",
+    "explanation": "デジタルチェキ券1枚が自動で付与されます。パスポートでご確認ください。"
+  },
+  {
+    "question": "月間15ポイントを達成すると、料金改定後はどんな特典がありますか？",
+    "choices": [
+      {
+        "id": "q6-a",
+        "text": "翌月の最初の30分が毎回1,000円になる"
+      },
+      {
+        "id": "q6-b",
+        "text": "翌月の初回だけ無料になる"
+      },
+      {
+        "id": "q6-c",
+        "text": "当月の延長料金が半額になる"
+      }
+    ],
+    "answer": "q6-a",
+    "explanation": "料金改定後は、前月の達成により翌月の各来店の最初の30分が1,000円になります。"
+  },
+  {
+    "question": "着せ替えアイテムを獲得する前にできることは？",
+    "choices": [
+      {
+        "id": "q7-a",
+        "text": "他の会員に販売する"
+      },
+      {
+        "id": "q7-b",
+        "text": "試着して確認する"
+      },
+      {
+        "id": "q7-c",
+        "text": "すべての候補を獲得する"
+      }
+    ],
+    "answer": "q7-b",
+    "explanation": "試着だけでは受取は確定しません。姿を確認してから1個を選べます。"
+  },
+  {
+    "question": "デジタルチェキ券の有効期限は？",
+    "choices": [
+      {
+        "id": "q8-a",
+        "text": "期限なし"
+      },
+      {
+        "id": "q8-b",
+        "text": "付与日から7日間"
+      },
+      {
+        "id": "q8-c",
+        "text": "付与日から30日間"
+      }
+    ],
+    "answer": "q8-c",
+    "explanation": "付与日から30日間です。パスポートに表示された有効期限をご確認ください。"
+  },
+  {
+    "question": "すでに会員の方が、お誕生月に初めて誕生日を登録した場合は？",
+    "choices": [
+      {
+        "id": "q9-a",
+        "text": "その年もお誕生月特典の対象になる"
+      },
+      {
+        "id": "q9-b",
+        "text": "翌年まで特典を受け取れない"
+      },
+      {
+        "id": "q9-c",
+        "text": "今後も特典を受け取れない"
+      }
+    ],
+    "answer": "q9-a",
+    "explanation": "誕生月の新規入会とは異なり、既存会員の初回誕生日登録はその年も対象です。"
+  },
+  {
+    "question": "入店順抽選の店頭QRコードは、どこから読み取りますか？",
+    "choices": [
+      {
+        "id": "q10-a",
+        "text": "スマートフォンの標準カメラ"
+      },
+      {
+        "id": "q10-b",
+        "text": "パスポート内の「入店順抽選」"
+      },
+      {
+        "id": "q10-c",
+        "text": "公式X"
+      }
+    ],
+    "answer": "q10-b",
+    "explanation": "店頭QRは、パスポート内の入店順抽選から読み取ります。"
+  }
+]
+</script>
+  <script src="assets/passport-lecture/examples.js"></script>
+  <script src="assets/passport-lecture/lecture.js"></script>
   <script src="assets/js/passport-bgm.js?v=20260912-1"></script>
 </body>
 </html>
